@@ -187,6 +187,7 @@ Additional project material is available in:
 - [Usage guide](USAGE_GUIDE.md)
 - [Architecture](ARCHITECTURE.md)
 - [Project execution report](PROJECT_EXECUTION_REPORT.md)
+- [Final submission documents](Final_Submission_Documents/README_Submission_Index.md)
 
 ## Notes
 
