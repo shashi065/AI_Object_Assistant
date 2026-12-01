@@ -1,228 +1,198 @@
-# Vision Language Model for Object Identification on IoT EDGE Device
+# AI Object Assistant
 
-An internship-level Python project that combines real-time object detection and voice interaction on a local Windows laptop or desktop. The application uses a webcam with YOLO-World open-vocabulary detection, accepts spoken object queries, checks the current detection list, and responds with on-screen text plus speech.
+**Vision Language Model for Object Identification on an IoT Edge Device**
 
-## Features
+AI Object Assistant is a local, voice-enabled computer-vision application. It opens a webcam feed, detects objects in real time with YOLO-World, and answers natural-language questions such as *“Can you see a bottle?”*. The application is designed for an edge-style demonstration: detection and text-to-speech run locally on the computer.
 
-- Real-time webcam object detection using YOLO-World (`yolov8s-worldv2.pt`).
-- OpenCV window with bounding boxes, labels, confidence scores, FPS, status bar, and detected-object summary.
-- Voice query activation using the `V` key.
-- Speech-to-text through `SpeechRecognition`.
-- Query matching for simple phrases such as `Is there a bottle?`, `Can you see a laptop?`, and `Is a chair present?`.
-- Offline text-to-speech responses using `pyttsx3`.
-- Safe quit using the `Q` key.
-- Modular, beginner-friendly code designed for VS Code on Windows 10/11.
+## Highlights
 
-## Capability Scope
+- Real-time webcam object detection using YOLO-World open-vocabulary prompts.
+- Voice questions via microphone, including object-name synonyms such as `mobile` → `cell phone` and `sofa` → `couch`.
+- Offline Vosk speech recognition when the included model is available.
+- Spoken responses using Windows text-to-speech (`pyttsx3`).
+- On-screen bounding boxes, object labels, confidence scores, FPS, and status messages.
+- Screenshot capture and detection-memory smoothing for a steadier demo experience.
 
-This project now uses YOLO-World for prompted open-vocabulary detection, so it can search for many objects beyond the 80 COCO classes. When the user asks for an object, the app sets that object as a YOLO-World prompt and immediately searches the current frame.
-
-No model can correctly detect every living and non-living object in the world. YOLO-World improves coverage, but accuracy still depends on prompt wording, lighting, object size, camera quality, and whether the object is visually recognizable. For guaranteed detection of a specific project category, collect images and fine-tune YOLO.
-
-Speech recognition also depends on microphone quality, room noise, accent clarity, and the selected recognizer. Short object-focused questions work best for live demonstrations.
-
-## Architecture
+## Project structure
 
 ```text
 AI_Object_Assistant/
-├── main.py          # Main webcam loop, UI, keyboard controls, query workflow
-├── detector.py      # YOLOv8 loading, frame inference, drawing, smoothing
-├── voice.py         # Microphone input, speech-to-text, text-to-speech
-├── utils.py         # Query matching, normalization, FPS helper
-├── requirements.txt
-├── README.md
-├── .gitignore
-├── assets/
-└── screenshots/
+├── main.py                         # Application entry point
+├── config.py                       # Model, camera, voice, and UI settings
+├── detector.py                     # YOLO / YOLO-World detection
+├── voice.py                        # Vosk, SpeechRecognition, and text-to-speech
+├── assistant.py                    # Query parsing and response generation
+├── utils.py                        # Object matching and helper functions
+├── requirements.txt                # Python dependencies
+├── vosk-model-small-en-us-0.15/    # Included offline English speech model
+├── test_*.py                       # Automated checks
+└── screenshots/                    # Screenshots saved by the app
 ```
 
-## Technologies Used
+## Requirements
 
-- Python 3.11
-- OpenCV
-- Ultralytics YOLOv8
-- SpeechRecognition
-- pyttsx3
-- NumPy
-- PyAudio
+- Windows 10 or Windows 11
+- Python 3.11 or later
+- A webcam
+- A microphone for voice queries
+- Internet access for the first dependency/model download
+- Git, because one dependency is installed from GitHub
 
-## Installation on Windows
+> The first launch may take longer because Python packages and the YOLO-World weights need to be prepared. Model weight files are deliberately not stored in this repository; Ultralytics downloads them when needed.
 
-Open VS Code terminal inside `AI_Object_Assistant`.
+## Quick start (Windows PowerShell)
+
+Open PowerShell in the project folder, then run:
 
 ```powershell
+git clone https://github.com/shashi065/AI_Object_Assistant.git
+cd AI_Object_Assistant
+
 py -3.11 -m venv .venv
-.\.venv\Scripts\activate
+.\.venv\Scripts\Activate.ps1
+
 python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+python -m pip install -r requirements.txt
 
-If `pyaudio` fails on Windows:
-
-```powershell
-pip install pipwin
-pipwin install pyaudio
-```
-
-The first YOLO-World setup downloads `yolov8s-worldv2.pt` once. After that, object detection runs locally.
-
-## Speech Recognition Note
-
-The project keeps object detection and text-to-speech local. For speech-to-text, `SpeechRecognition` supports different recognizers:
-
-- Offline mode: install an offline backend such as `pocketsphinx`, then the app will try `recognize_sphinx`.
-- Demo fallback: `ALLOW_ONLINE_STT=1` allows SpeechRecognition's Google recognizer when no offline backend is installed. This is enabled by default for easier internship demonstration and can be disabled with `$env:ALLOW_ONLINE_STT='0'`.
-
-Text-to-speech uses `pyttsx3` first. If the Windows SAPI COM class is not registered, the app automatically falls back to Windows `System.Speech` so spoken responses still work.
-
-The code does not use paid APIs, heavy transformer VLMs, LLaVA, MobileVLM, or cloud vision services.
-
-## Run
-
-```powershell
-.\.venv\Scripts\activate
 python main.py
 ```
 
-## Controls
+If PowerShell prevents activation, run this command once **in the current PowerShell window**, then activate the environment again:
 
-- `V` - activate voice query
-- `Q` - quit safely
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
 
-## Expected Demo Flow
+You can also run the app directly after the virtual environment has been created. `main.py` detects and uses `.venv` automatically:
 
-1. Launch the application.
-2. Webcam feed opens in an OpenCV window.
-3. YOLOv8 detects visible objects and draws bounding boxes.
-4. Press `V`.
-5. Ask: `Is there a laptop?`
-6. The assistant checks the current stable detection list.
-7. It replies with a spoken and visible response such as `Yes, laptop detected`.
+```powershell
+python main.py
+```
 
-## Screenshots
+## How to use the application
 
-Add demonstration images to the `screenshots/` folder after running the project:
+1. Start the application with `python main.py`.
+2. Allow Windows camera and microphone access if prompted.
+3. Wait for the webcam window and the **System Ready** message.
+4. Place an object in view of the camera.
+5. Press `V`, then ask a short question, for example:
+   - `Is there a bottle?`
+   - `Can you see a laptop?`
+   - `Do you see a mobile?`
+6. Read the on-screen response and listen to the spoken answer.
 
-- Webcam detection view
-- Voice query status
-- Successful object response
+### Keyboard controls
+
+| Key | Action |
+| --- | --- |
+| `V` | Listen for a voice query |
+| `S` | Save the current camera frame in `screenshots/` |
+| `Q` | Quit the application safely |
+
+## Speech-recognition modes
+
+The included `vosk-model-small-en-us-0.15` folder enables offline English speech recognition. If Vosk is unavailable, the app tries PocketSphinx, then (by default) Google Speech Recognition as an online fallback.
+
+To require local/offline recognition only, disable the fallback before launching the app:
+
+```powershell
+$env:ALLOW_ONLINE_STT = "0"
+python main.py
+```
+
+To restore the default fallback behavior:
+
+```powershell
+$env:ALLOW_ONLINE_STT = "1"
+python main.py
+```
+
+## Configuration
+
+Common settings are in [`config.py`](config.py):
+
+- `YOLO_MODEL` — selected YOLO or YOLO-World weight file.
+- `YOLO_CONFIDENCE_THRESHOLD` — minimum detection confidence.
+- `WEBCAM_INDEX` — camera number (`0` is normally the built-in/default camera).
+- `WEBCAM_WIDTH` and `WEBCAM_HEIGHT` — camera resolution.
+- `VOICE_TIMEOUT` and `VOICE_PHRASE_TIME_LIMIT` — listening duration.
+- `OBJECT_ALIASES` — synonyms understood by the query matcher.
+
+For a faster but less detailed model, change `YOLO_MODEL` to a compatible smaller YOLO-World model and launch the app again.
+
+## Run checks
+
+After installing dependencies, run the project checks from the project folder:
+
+```powershell
+python test_imports.py
+python test_main_init.py
+python test_assistant.py
+python test_improvements.py
+python test_voice.py
+python test_yolo_world.py
+python test_e2e.py
+```
+
+The test scripts are intended to validate modules and may require installed vision/audio dependencies. Tests that need a webcam, microphone, model download, or a Windows text-to-speech service depend on the computer’s available hardware and permissions.
 
 ## Troubleshooting
 
-- Webcam does not open: close other camera apps and check Windows camera privacy settings.
-- Low FPS: reduce camera resolution in `main.py` or improve room lighting.
-- YOLO model fails to load: reinstall dependencies and make sure the first model download completed.
-- Microphone error: check Windows microphone privacy settings and confirm a default input device is selected.
-- PyAudio install error: use `pipwin install pyaudio` on Windows.
-- Speech not recognized: test in a quiet room and speak short object queries.
-- Offline speech unavailable: install an offline SpeechRecognition backend such as `pocketsphinx`, or enable demo fallback with `ALLOW_ONLINE_STT=1`.
+### `py` or Python 3.11 is not found
 
-## Future Scope
+Install Python 3.11+ from [python.org](https://www.python.org/downloads/windows/), then reopen PowerShell and repeat the setup commands.
 
-- Raspberry Pi 4 deployment for a compact edge-AI prototype.
-- Better offline speech recognition using a lightweight local ASR engine.
-- Custom YOLO training for tools, medical items, or lab equipment.
-- Multilingual voice input and speech output.
-- Optional desktop GUI for settings and detection logs.
+### PyAudio installation fails
 
----
-
-## ✨ Intelligence Improvements (Latest)
-
-Recent enhancements make the system smarter and more intuitive without adding complexity or dependencies:
-
-### 🎯 What's New
-
-1. **Synonym Mapping** - Understands 60+ alternative names for COCO objects
-   - "water bottle" → "bottle"
-   - "mobile" → "cell phone"
-   - "tv" → "monitor"
-   - "sofa" → "couch"
-
-2. **Smart Partial Matching** - Extracts objects from complex queries
-   - "laptop charger?" → detects "laptop"
-   - "water bottle on table" → detects "bottle"
-
-3. **Detection Memory** - Objects persist for 3-5 seconds even during frame drops
-   - Smoother results
-   - Handles camera flickers gracefully
-
-4. **Natural Responses** - More engaging interaction
-   - "Yes, I can see a bottle." (instead of "Yes, bottle detected")
-   - "No laptop detected currently." (instead of "Laptop not found")
-
-5. **Real-time Display** - See detected objects on screen continuously
-
-### 📂 New Files
-
-- `object_memory.py` - Time-based detection caching system
-- `USAGE_GUIDE.md` - Comprehensive user guide with examples
-- `IMPROVEMENTS.md` - Detailed technical documentation
-
-### 🚀 Usage - No Changes Required!
-
-The system works automatically. Just run:
+First update packaging tools and retry:
 
 ```powershell
-python main.py
+python -m pip install --upgrade pip setuptools wheel
+python -m pip install pyaudio
 ```
 
-Voice queries now understand natural language better:
-- Synonyms: "Is that a mobile?" → finds "cell phone"
-- Partial matches: "Do you see a laptop charger?" → finds "laptop"
-- Better feedback: Natural, conversational responses
-- Stable results: 3-second memory buffer for frame drops
+If it still fails, install a compatible PyAudio wheel for your Python version and architecture, then run `python -m pip install -r requirements.txt` again.
 
-### 📊 Example Improvements
+### The webcam does not open
 
-| Old Behavior | New Behavior |
-|---|---|
-| "mobile" not found (only knows "cell phone") | "mobile" correctly identifies "cell phone" |
-| "laptop charger?" → No match | "laptop charger?" → Extracts and finds "laptop" |
-| Brief frame drop → object disappears | Brief frame drop → object stays visible 3+ seconds |
-| "Yes, bottle detected" | "Yes, I can see a bottle." |
-| Objects flicker on/off | Smooth, stable detection list |
+- Close Zoom, Teams, Camera, or any program currently using the camera.
+- In Windows Settings, allow desktop apps to access the camera.
+- If you have multiple cameras, set `WEBCAM_INDEX` in `config.py` to `1` or another available index.
 
-### 🔧 Customization
+### Voice queries are not recognized
 
-Easy to extend:
+- Check Windows microphone permissions and select the correct default input device.
+- Speak short, object-focused questions in a quiet room.
+- Confirm that `vosk-model-small-en-us-0.15/` remains in the project folder for offline speech recognition.
+- Enable the fallback with `$env:ALLOW_ONLINE_STT = "1"` if an internet connection is available.
 
-```python
-# In utils.py - add more synonyms
-OBJECT_ALIASES = {
-    "object_name": {"alias1", "alias2", ...},
-}
+### The YOLO model does not load
 
-# In detector.py - adjust memory TTL
-detector = ObjectDetector(memory_ttl=5.0)  # Longer memory
+- Confirm the dependency installation completed: `python -m pip install -r requirements.txt`.
+- Keep an internet connection available for the first model download.
+- Check the model name in `config.py` and delete only an incomplete downloaded model file before retrying.
 
-# In utils.py - customize responses
-def generate_response(found, object_name):
-    if found:
-        return f"Found: {object_name}"
-```
+### Low frame rate
 
-### ⚡ Performance
+- Reduce `WEBCAM_WIDTH` and `WEBCAM_HEIGHT` in `config.py`.
+- Use a smaller YOLO model.
+- Close other CPU- or GPU-intensive programs.
 
-- **No new dependencies** - Uses only standard Python + existing packages
-- **Maintains 30+ FPS** - <1% overhead from improvements
-- **Lightweight code** - ~200 lines of new/modified code
-- **All local** - No cloud APIs, no heavy models
+## Documentation
 
-### ✅ Testing
+Additional project material is available in:
 
-Run the test suite to verify all improvements:
+- [Installation guide](INSTALLATION.md)
+- [Usage guide](USAGE_GUIDE.md)
+- [Architecture](ARCHITECTURE.md)
+- [Project execution report](PROJECT_EXECUTION_REPORT.md)
+- [Final submission documents](Final_Submission_Documents/README_Submission_Index.md)
 
-```powershell
-python test_improvements.py
-```
+## Notes
 
-Expected output: All tests pass ✓
+Detection quality depends on lighting, distance, camera quality, object visibility, and the prompt wording. This is a project prototype; it should not be used as the sole basis for safety-critical or accessibility-critical decisions.
 
-### 📚 More Information
+## License
 
-See detailed documentation in:
-- `USAGE_GUIDE.md` - How to use all features
-- `IMPROVEMENTS.md` - Technical deep dive
-
----
+No license has been added yet. Add one before redistributing or accepting outside contributions.
