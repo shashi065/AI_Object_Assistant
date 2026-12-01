@@ -1,0 +1,86 @@
+# AI Object Assistant - Project Requirements
+# ==============================================================================
+# CORE DEPENDENCIES (REQUIRED)
+# ==============================================================================
+
+# Computer Vision & Object Detection
+ultralytics>=8.2.0              # YOLOv8 & YOLO-World - Object detection model
+opencv-python>=4.9.0           # OpenCV - Webcam & UI rendering
+git+https://github.com/ultralytics/CLIP.git  # Required by YOLO-World text prompts
+
+# Voice & Audio
+SpeechRecognition>=3.10.0       # Speech-to-text recognition
+pyttsx3>=2.90                   # Text-to-speech (offline)
+pyaudio>=0.2.14                 # Microphone input/output
+
+# Scientific Computing
+numpy>=1.26.0                   # Numerical operations
+
+# ==============================================================================
+# OPTIONAL DEPENDENCIES - OFFLINE SPEECH RECOGNITION
+# ==============================================================================
+
+# Vosk: Advanced offline speech recognition (Phase 7)
+# Better accuracy than Sphinx, requires model download
+vosk>=0.3.45                    # Offline speech recognition engine
+# (Uncomment above line to enable Vosk ASR)
+# Then download model: https://alphacephei.com/vosk/models
+# Extract to project directory or ~/.vosk/
+
+# ==============================================================================
+# YOLO-WORLD NOTES
+# ==============================================================================
+
+# YOLO-World is included in ultralytics>=8.2.0
+# To use YOLO-World instead of YOLOv8:
+#   1. Download model: yolov8n-world.pt (nano - recommended for laptops)
+#   2. In config.py, set: YOLO_MODEL = "yolov8n-world.pt"
+#   3. Set ENABLE_YOLO_WORLD = True
+#
+# Available YOLO-World models:
+#   - yolov8n-world.pt  (250MB - nano, fastest, recommended)
+#   - yolov8s-world.pt  (400MB - small)
+#   - yolov8m-world.pt  (700MB - medium)
+#   - yolov8l-world.pt  (1.1GB - large, requires GPU)
+#
+# YOLO-World enables open-vocabulary detection with text prompts!
+
+# ==============================================================================
+# OPTIONAL DEPENDENCIES (FOR ENHANCED FEATURES)
+# ==============================================================================
+
+# Optional: GPU Acceleration (NVIDIA only)
+# torch>=2.0                    # Deep learning framework (if using GPU)
+# torchvision>=0.15             # Vision utilities for GPU
+
+# Optional: Better offline speech recognition
+# pocketsphinx>=0.1.15          # Lightweight offline STT
+
+# Optional: Faster fuzzy matching
+# rapidfuzz>=3.0                # String matching algorithm
+
+# ==============================================================================
+# PYTHON VERSION
+# ==============================================================================
+# Requires: Python 3.11+
+
+# ==============================================================================
+# INSTALLATION INSTRUCTIONS
+# ==============================================================================
+# 1. Create venv: python -m venv .venv
+# 2. Activate: .\.venv\Scripts\activate
+# 3. Upgrade pip: python -m pip install --upgrade pip
+# 4. Install: pip install -r requirements.txt
+#
+# If pyaudio fails:
+#   pip install pipwin
+#   pipwin install pyaudio
+#
+# For Vosk (optional, better offline ASR):
+#   1. pip install vosk
+#   2. Download model from https://alphacephei.com/vosk/models
+#   3. Extract to project directory or ~/.vosk/ directory
+#
+# For YOLO-World, download models:
+#   yolo detect predict model=yolov8n-world.pt source=0  (auto-downloads)
+# ==============================================================================
