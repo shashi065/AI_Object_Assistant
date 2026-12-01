@@ -6,14 +6,14 @@
 |---|---|
 | Title of Problem Statement | Vision Language Model for Object Identification on IoT EDGE Device |
 | Category of Problem Statement | Artificial Intelligence, Computer Vision, IoT Edge Computing |
-| Name of Student | [Student Name] |
-| Roll No. | [Roll Number] |
-| Section | [Section] |
+| Name of Student | Varkala Shashidhar<br>Aditya Dass<br>B. Jai Aditya |
+| Roll No. | 160723735091<br>16072373576<br>160723735094 |
+| Section | B |
 | Department | Electronics and Communication Engineering |
 | College Name | Methodist College of Engineering and Technology, Hyderabad |
 | Submitted At | Centre of Excellence - IIoT, MCET, Abids, Hyderabad |
 | Internship Organization | PRAGYATMIKA |
-| Date of Submission | [Date of Submission] |
+| Date of Submission | 05/12/2026 |
 
 ---
 

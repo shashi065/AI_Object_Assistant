@@ -5,14 +5,14 @@
 | Field | Details |
 |---|---|
 | Logo | PRAGYATMIKA logo to be placed here |
-| Name of Student | [Student Name] |
-| Roll No. | [Roll Number] |
-| Department and Section | ECE, [Section] |
+| Name of Student | Varkala Shashidhar<br>Aditya Dass<br>B. Jai Aditya |
+| Roll No. | 160723735091<br>16072373576<br>160723735094 |
+| Department and Section | ECE, B |
 | Name of Internship Program | Industry Internship Program on IIoT / Edge AI |
 | Organization Name | PRAGYATMIKA |
 | Submitted At | Centre of Excellence - IIoT, Methodist College of Engineering and Technology, Abids, Hyderabad |
 | Date of Internship | [Internship Dates] |
-| Name of Mentor | [Mentor Name] |
+| Name of Mentor | Dr. R. Anil Kumar<br>Associate Professor, Dept. of ECE |
 
 ---
 

@@ -13,16 +13,14 @@ This folder contains the six professional internship submission documents prepar
 | 5 | `05_Project_and_Dashboard_Source_Codes.md` | Source code package index, module descriptions, dashboard code explanation, and submission instructions. |
 | 6 | `06_Document_on_Steps_to_Execute_Project_and_Dashboard.md` | Step-by-step setup, execution, dashboard usage, testing, troubleshooting, and precautions. |
 
-## Personal Details to Fill
+## Submission Details
 
-Before final submission, replace these placeholders wherever they appear:
-
-- `[Student Name]`
-- `[Roll Number]`
-- `[Section]`
-- `[Date of Submission]`
-- `[Internship Dates]`
-- `[Mentor Name]`
+- **Students:** Varkala Shashidhar, Aditya Dass, B. Jai Aditya
+- **Roll Numbers:** 160723735091, 16072373576, 160723735094
+- **Section:** B
+- **Date of Submission:** 05/12/2026
+- **Guide:** Dr. R. Anil Kumar, Associate Professor, Dept. of ECE
+- **Internship Dates:** To be added
 
 ## Screenshots to Add
 

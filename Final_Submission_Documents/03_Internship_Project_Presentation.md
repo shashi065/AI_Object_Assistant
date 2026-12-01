@@ -4,9 +4,9 @@
 
 Vision Language Model for Object Identification on IoT EDGE Device
 
-Prepared by: [Student Name]  
-Roll No.: [Roll Number]  
-Department and Section: ECE, [Section]  
+Prepared by: Varkala Shashidhar, Aditya Dass, B. Jai Aditya  
+Roll No.: 160723735091, 16072373576, 160723735094  
+Department and Section: ECE, B  
 Internship Organization: PRAGYATMIKA  
 Submitted at: Centre of Excellence - IIoT, MCET, Hyderabad
 
@@ -19,15 +19,15 @@ Submitted at: Centre of Excellence - IIoT, MCET, Hyderabad
 Content:
 
 - Name of Internship: Industry Internship Program on IIoT / Edge AI
-- Student Name: [Student Name]
-- Roll No.: [Roll Number]
-- Department and Section: ECE, [Section]
+- Student Name: Varkala Shashidhar, Aditya Dass, B. Jai Aditya
+- Roll No.: 160723735091, 16072373576, 160723735094
+- Department and Section: ECE, B
 - Internship Organization: PRAGYATMIKA
 - Submitted at: Centre of Excellence - IIoT, MCET, Hyderabad
 
 Speaker note:
 
-Good morning/afternoon. My name is [Student Name], and I completed my internship project on "Vision Language Model for Object Identification on IoT EDGE Device." The project demonstrates a local AI assistant that detects objects using a camera and answers voice queries from the user.
+Good morning/afternoon. Our names are Varkala Shashidhar, Aditya Dass, and B. Jai Aditya, and we completed our internship project on "Vision Language Model for Object Identification on IoT EDGE Device." The project demonstrates a local AI assistant that detects objects using a camera and answers voice queries from the user.
 
 ---
 

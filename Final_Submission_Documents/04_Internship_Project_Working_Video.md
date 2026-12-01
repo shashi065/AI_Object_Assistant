@@ -33,7 +33,7 @@ Camera focus: Face
 
 Script:
 
-Hello, my name is [Student Name]. I am a student of ECE 3rd Year, completing my industry internship at PRAGYATMIKA Centre of Excellence - IIoT, Methodist College of Engineering and Technology, Hyderabad.
+Hello, our names are Varkala Shashidhar, Aditya Dass, and B. Jai Aditya. We are ECE 3rd Year students completing our industry internship at PRAGYATMIKA Centre of Excellence - IIoT, Methodist College of Engineering and Technology, Hyderabad.
 
 My internship project title is "Vision Language Model for Object Identification on IoT EDGE Device." In this project, I developed a local AI assistant that can detect objects using a webcam and answer voice queries from the user.
 
